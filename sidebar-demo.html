@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar Component — Seed Design System</title>
+
+  <!-- Work Sans font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="sidebar.css">
+
+  <style>
+    /* Page-level reset so demo fills viewport */
+    html, body {
+      margin: 0; padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #1a1a2e; /* backstop colour */
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     APP SHELL
+============================================================ -->
+<div class="sb-app">
+
+  <!-- ══════════════════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="js-sidebar">
+
+    <!-- Header: logo + toggle -->
+    <div class="sb-header">
+      <div class="sb-logo">
+        <!-- Seed / eco icon in brand green -->
+        <span class="material-symbols-outlined sb-logo-icon">eco</span>
+        <span class="sb-logo-text">SEED</span>
+      </div>
+      <button class="sb-toggle" id="js-sb-toggle" data-tooltip="Collapse">
+        <span class="material-symbols-outlined" style="font-size:22px">menu</span>
+      </button>
+    </div>
+
+    <!-- Scrollable navigation -->
+    <nav class="sb-nav" id="js-sb-nav">
+
+      <!-- ─ MAIN ─────────────────────────────────────────── -->
+      <div class="sb-section">
+        <span class="sb-section-label">Main</span>
+        <ul class="sb-menu">
+
+          <li class="sb-item" data-tooltip="Dashboard">
+            <a href="#" class="sb-link" data-item="dashboard">
+              <span class="material-symbols-outlined sb-icon">grid_view</span>
+              <span class="sb-text">Dashboard</span>
+            </a>
+          </li>
+
+          <li class="sb-item" data-tooltip="Analytics" data-flyout-trigger="flyout-analytics">
+            <a href="#" class="sb-link" data-item="analytics" data-submenu="sub-analytics" data-flyout="flyout-analytics">
+              <span class="material-symbols-outlined sb-icon">bar_chart</span>
+              <span class="sb-text">Analytics</span>
+              <span class="material-symbols-outlined sb-chevron">expand_more</span>
+            </a>
+            <ul class="sb-submenu" id="sub-analytics">
+              <li class="sb-subitem">
+                <a href="#" class="sb-sublink" data-item="analytics-overview">Overview</a>
+              </li>
+              <li class="sb-subitem">
+                <a href="#" class="sb-sublink" data-item="analytics-reports">Reports</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="sb-item" data-tooltip="Map View">
+            <a href="#" class="sb-link" data-item="map-view">
+              <span class="material-symbols-outlined sb-icon">route</span>
+              <span class="sb-text">Map View</span>
+            </a>
+          </li>
+
+        </ul>
+      </div><!-- /MAIN -->
+
+      <!-- ─ DATA ─────────────────────────────────────────── -->
+      <div class="sb-section">
+        <span class="sb-section-label">Data</span>
+        <ul class="sb-menu">
+
+          <li class="sb-item" data-tooltip="Graph Comparison">
+            <a href="#" class="sb-link" data-item="graph">
+              <span class="material-symbols-outlined sb-icon">hub</span>
+              <span class="sb-text">Graph Comparison</span>
+            </a>
+          </li>
+
+          <!-- Fleet management — has sub-items + flyout -->
+          <li class="sb-item open" data-tooltip="Fleet management">
+            <a href="#" class="sb-link parent-active" data-item="fleet" data-submenu="sub-fleet" data-flyout="flyout-fleet">
+              <span class="material-symbols-outlined sb-icon">group</span>
+              <span class="sb-text">Fleet management</span>
+              <span class="sb-badge">300</span>
+              <span class="material-symbols-outlined sb-chevron">expand_more</span>
+            </a>
+            <ul class="sb-submenu" id="sub-fleet">
+              <li class="sb-subitem">
+                <a href="#" class="sb-sublink" data-item="vehicles">Vehicles</a>
+              </li>
+              <li class="sb-subitem">
+                <a href="#" class="sb-sublink" data-item="drivers">Drivers</a>
+              </li>
+              <li class="sb-subitem">
+                <a href="#" class="sb-sublink" data-item="routes">Routes</a>
+              </li>
+            </ul>
+          </li>
+
+        </ul>
+      </div><!-- /DATA -->
+
+      <!-- ─ WORKFLOW ──────────────────────────────────────── -->
+      <div class="sb-section">
+        <span class="sb-section-label">Workflow</span>
+        <ul class="sb-menu">
+
+          <li class="sb-item" data-tooltip="Certifications">
+            <a href="#" class="sb-link" data-item="certifications">
+              <span class="material-symbols-outlined sb-icon">description</span>
+              <span class="sb-text">Certifications</span>
+              <span class="sb-badge">23</span>
+            </a>
+          </li>
+
+          <li class="sb-item" data-tooltip="Digital Passport">
+            <a href="#" class="sb-link" data-item="digital-passport">
+              <span class="material-symbols-outlined sb-icon">shield</span>
+              <span class="sb-text">Digital Passport</span>
+              <span class="sb-badge">8</span>
+            </a>
+          </li>
+
+        </ul>
+      </div><!-- /WORKFLOW -->
+
+    </nav><!-- /sb-nav -->
+
+    <!-- Bottom items (Settings + Sign out) -->
+    <div class="sb-bottom">
+      <ul class="sb-menu">
+
+        <li class="sb-item" data-tooltip="Settings">
+          <a href="#" class="sb-link" data-item="settings">
+            <span class="material-symbols-outlined sb-icon">settings</span>
+            <span class="sb-text">Settings</span>
+          </a>
+        </li>
+
+        <li class="sb-item" data-tooltip="Sign Out">
+          <a href="#" class="sb-link" data-item="signout">
+            <span class="material-symbols-outlined sb-icon">logout</span>
+            <span class="sb-text">Sign Out</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- Profile strip -->
+      <div class="sb-profile" id="js-profile" data-tooltip="Olivia Peterson">
+        <div class="sb-avatar-wrap">
+          <div class="sb-avatar">OP</div>
+          <div class="sb-online-dot"></div>
+        </div>
+        <div class="sb-profile-info">
+          <span class="sb-profile-name">Olivia Peterson</span>
+          <span class="sb-profile-role">Applications Architect</span>
+        </div>
+        <button class="sb-profile-more" id="js-profile-more" aria-label="Profile menu">
+          <span class="material-symbols-outlined" style="font-size:20px">more_horiz</span>
+        </button>
+      </div>
+
+    </div><!-- /sb-bottom -->
+
+  </aside><!-- /sidebar -->
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FLYOUT MENUS  (rendered outside sidebar so they can
+       overflow its bounds; positioned by JS)
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- Fleet management flyout -->
+  <div class="sb-flyout" id="flyout-fleet" role="menu" aria-label="Fleet management menu">
+    <div class="flyout-head">
+      <span class="material-symbols-outlined flyout-head-icon">group</span>
+      <span class="flyout-head-title">Fleet management</span>
+    </div>
+    <div class="flyout-divider"></div>
+    <ul class="flyout-list">
+      <li><a href="#" class="flyout-link" data-item="vehicles">Vehicles</a></li>
+      <li><a href="#" class="flyout-link" data-item="drivers">Drivers</a></li>
+      <li><a href="#" class="flyout-link" data-item="routes">Routes</a></li>
+    </ul>
+  </div>
+
+  <!-- Analytics flyout -->
+  <div class="sb-flyout" id="flyout-analytics" role="menu" aria-label="Analytics menu">
+    <div class="flyout-head">
+      <span class="material-symbols-outlined flyout-head-icon">bar_chart</span>
+      <span class="flyout-head-title">Analytics</span>
+    </div>
+    <div class="flyout-divider"></div>
+    <ul class="flyout-list">
+      <li><a href="#" class="flyout-link" data-item="analytics-overview">Overview</a></li>
+      <li><a href="#" class="flyout-link" data-item="analytics-reports">Reports</a></li>
+    </ul>
+  </div>
+
+  <!-- Profile flyout -->
+  <div class="sb-flyout" id="flyout-profile" role="menu" aria-label="Profile menu">
+    <div class="flyout-profile-head">
+      <div class="flyout-avatar-wrap">
+        <div class="flyout-avatar">OP</div>
+        <div class="flyout-online-dot"></div>
+      </div>
+      <div class="flyout-profile-info">
+        <span class="flyout-profile-name">Olivia Peterson</span>
+        <span class="flyout-profile-role">Applications Architect</span>
+      </div>
+    </div>
+    <div class="flyout-divider"></div>
+    <ul class="flyout-list">
+      <li><a href="#" class="flyout-link" data-item="profile-settings">Profile Settings</a></li>
+      <li><a href="#" class="flyout-link" data-item="help-support">Help &amp; Support</a></li>
+    </ul>
+  </div>
+
+  <!-- Tooltip (shared, moved by JS) -->
+  <div class="sb-tooltip" id="js-tooltip" role="tooltip"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════════════ -->
+  <div class="sb-main">
+
+    <!-- Top bar -->
+    <header class="sb-topbar">
+      <!-- Mobile / alternate toggle -->
+      <button class="sb-topbar-menu sb-action-btn" id="js-topbar-toggle" aria-label="Toggle sidebar">
+        <span class="material-symbols-outlined" style="font-size:22px">menu</span>
+      </button>
+
+      <h1 class="sb-page-title" id="js-page-title">Drivers</h1>
+
+      <div class="sb-topbar-actions">
+
+        <!-- Language selector -->
+        <button class="sb-action-btn" aria-label="Language">
+          <span class="material-symbols-outlined" style="font-size:18px">translate</span>
+          <span>EN</span>
+        </button>
+
+        <!-- Dark mode toggle -->
+        <button class="sb-action-btn" id="js-dark-btn" aria-label="Toggle dark mode">
+          <span class="material-symbols-outlined" style="font-size:20px">dark_mode</span>
+        </button>
+
+        <!-- Notifications -->
+        <button class="sb-action-btn" aria-label="Notifications">
+          <span class="material-symbols-outlined" style="font-size:20px">notifications</span>
+        </button>
+
+        <!-- More menu trigger -->
+        <button class="sb-action-btn" id="js-more-btn" aria-label="More options">
+          <span class="material-symbols-outlined" style="font-size:20px">more_vert</span>
+        </button>
+
+        <!-- More dropdown -->
+        <div class="sb-more-menu" id="js-more-menu">
+          <a href="#" class="more-row">
+            User Manual
+            <span class="material-symbols-outlined more-row-icon">open_in_new</span>
+          </a>
+          <div class="more-row">
+            <span>Version 1.2.0</span>
+            <span class="more-version-chip">Updated</span>
+          </div>
+        </div>
+
+      </div>
+    </header><!-- /topbar -->
+
+    <!-- Content grid (placeholder cards) -->
+    <div class="sb-content">
+      <div class="sb-card"></div>
+      <div class="sb-card"></div>
+      <div class="sb-card"></div>
+      <div class="sb-card"></div>
+      <div class="sb-card span2"></div>
+      <div class="sb-card span2"></div>
+    </div>
+
+  </div><!-- /sb-main -->
+
+</div><!-- /sb-app -->
+
+<script src="sidebar.js"></script>
+</body>
+</html>
