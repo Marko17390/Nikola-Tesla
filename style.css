@@ -245,11 +245,392 @@ input[type="reset"]{
 	width: 24.99999%;
 }
 .desc{
-	
+
 	font-weight: 100;
 }
 
+/* ── Profile Page Styles ──────────────────────────────────────────────── */
 
+.profile-icon-link {
+	margin-right: 10px;
+}
+
+.profile-main {
+	padding-bottom: 20px;
+}
+
+.profile-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 2px solid #e0e0e0;
+	padding-bottom: 12px;
+	margin-bottom: 20px;
+}
+
+.profile-header h1 {
+	margin: 0;
+	font-size: 28px;
+	color: #1a1a2e;
+}
+
+.profile-header h1 .fa {
+	margin-right: 8px;
+	color: #040487;
+}
+
+/* Role Badges */
+.role-badge {
+	display: inline-block;
+	padding: 4px 14px;
+	border-radius: 16px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #ffffff;
+}
+
+.role-p3admin {
+	background-color: #1a237e;
+}
+
+.role-brokeradmin {
+	background-color: #2e7d32;
+}
+
+.role-brokerviewer {
+	background-color: #0277bd;
+}
+
+/* Profile Card (avatar + quick info) */
+.profile-card {
+	display: flex;
+	align-items: center;
+	background: #f8f9fa;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	padding: 24px;
+	margin-bottom: 24px;
+}
+
+.profile-avatar {
+	margin-right: 20px;
+}
+
+.avatar-circle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: #040487;
+	color: #ffffff;
+	font-size: 28px;
+	font-weight: 700;
+}
+
+.profile-quick-info h2 {
+	margin: 0 0 4px 0;
+	font-size: 22px;
+	color: #1a1a2e;
+}
+
+.profile-subtitle {
+	margin: 0 0 8px 0;
+	color: #666;
+	font-size: 14px;
+}
+
+/* Profile Sections */
+.profile-section {
+	background: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	padding: 24px;
+	margin-bottom: 20px;
+}
+
+.profile-section h2 {
+	font-size: 18px;
+	margin: 0 0 8px 0;
+	color: #1a1a2e;
+}
+
+.profile-section h2 .fa {
+	margin-right: 6px;
+	color: #040487;
+}
+
+.profile-description {
+	color: #666;
+	font-size: 13px;
+	margin: 0 0 20px 0;
+}
+
+/* Form Elements */
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+	color: #333;
+	font-size: 14px;
+}
+
+.required {
+	color: #d32f2f;
+}
+
+.form-group input[type="text"] {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #bdbdbd;
+	border-radius: 4px;
+	font-size: 15px;
+	font-family: 'Open Sans', sans-serif;
+	box-sizing: border-box;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input[type="text"]:focus {
+	outline: none;
+	border-color: #040487;
+	box-shadow: 0 0 0 3px rgba(4, 4, 135, 0.1);
+}
+
+.form-group input[type="text"].input-error {
+	border-color: #d32f2f;
+	box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+.field-error {
+	display: none;
+	color: #d32f2f;
+	font-size: 12px;
+	margin-top: 4px;
+	font-weight: 600;
+}
+
+.field-hint {
+	color: #999;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+/* Buttons */
+.form-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 24px;
+	background: #040487;
+	color: #ffffff;
+	border: none;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 600;
+	font-family: 'Open Sans', sans-serif;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.btn-primary:hover {
+	background: #0606b3;
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 24px;
+	background: #ffffff;
+	color: #333;
+	border: 1px solid #bdbdbd;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 600;
+	font-family: 'Open Sans', sans-serif;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+	background: #f5f5f5;
+}
+
+.btn-danger {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 24px;
+	background: #d32f2f;
+	color: #ffffff;
+	border: none;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 600;
+	font-family: 'Open Sans', sans-serif;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.btn-danger:hover {
+	background: #b71c1c;
+}
+
+/* Read-Only Fields */
+.readonly-fields {
+	display: grid;
+	gap: 16px;
+}
+
+.readonly-field {
+	padding: 12px 16px;
+	background: #f8f9fa;
+	border-radius: 4px;
+	border-left: 3px solid #040487;
+}
+
+.readonly-field label {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #999;
+	margin-bottom: 4px;
+}
+
+.readonly-value {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	color: #333;
+	font-weight: 600;
+}
+
+.readonly-value .fa {
+	color: #666;
+	width: 16px;
+	text-align: center;
+}
+
+/* Status indicator colors */
+.status-active {
+	color: #2e7d32 !important;
+}
+
+.status-suspended {
+	color: #f9a825 !important;
+}
+
+.status-deleted {
+	color: #999 !important;
+}
+
+/* Alerts */
+.profile-alert {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	border-radius: 4px;
+	margin-bottom: 20px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.alert-success {
+	background: #e8f5e9;
+	color: #2e7d32;
+	border: 1px solid #a5d6a7;
+}
+
+.alert-error {
+	background: #ffebee;
+	color: #c62828;
+	border: 1px solid #ef9a9a;
+}
+
+.alert-close {
+	margin-left: auto;
+	background: none;
+	border: none;
+	font-size: 20px;
+	cursor: pointer;
+	color: inherit;
+	padding: 0 4px;
+	line-height: 1;
+}
+
+/* Demo User Login Buttons */
+.demo-users {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.demo-user-btn {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 20px;
+	background: #f8f9fa;
+	border: 2px solid #e0e0e0;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+	font-family: 'Open Sans', sans-serif;
+	text-align: left;
+}
+
+.demo-user-btn:hover {
+	border-color: #040487;
+	background: #f0f0ff;
+}
+
+.demo-user-btn .fa {
+	font-size: 24px;
+	color: #040487;
+	width: 30px;
+	text-align: center;
+}
+
+.demo-user-name {
+	font-size: 16px;
+	font-weight: 700;
+	color: #1a1a2e;
+}
+
+.demo-user-role {
+	font-size: 12px;
+	color: #666;
+	margin-left: auto;
+	padding: 3px 10px;
+	background: #e0e0e0;
+	border-radius: 12px;
+	font-weight: 600;
+}
+
+.profile-signout {
+	background: transparent;
+	border: none;
+	padding: 0;
+	text-align: right;
+}
 
 
 

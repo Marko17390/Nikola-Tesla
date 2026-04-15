@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile - p3 finance</title>
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800" rel="stylesheet">
+<link href="style.css" type="text/css" rel="stylesheet">
+</head>
+
+<body>
+<div id="wrapper">
+
+  <div id="header">
+    <div id="logo">
+      <a href="index.html">
+        <img class="naslov" src="images/nikola.jpg" alt="nikola tesla logo">
+      </a>
+    </div>
+  </div><!--end header-->
+
+  <div id="nav">
+    <ul>
+      <li><a href="index.html">Home page</a></li>
+      <li><a href="biography.html">Biography</a></li>
+      <li><a href="achievemt.html">Achievement</a></li>
+      <li><a href="media.html">Media</a>
+        <ul>
+          <li><a href="media.html">Video</a></li>
+          <li><a href="pictures.html">Picture</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About us&amp;contact</a></li>
+    </ul>
+
+    <div class="social">
+      <a href="profile.html" title="My Profile" class="profile-icon-link">
+        <i class="fa fa-user-circle" aria-hidden="true"></i>
+      </a>
+      <a href="#" target="_blank">
+        <i class="fa fa-facebook-square" aria-hidden="true"></i>
+      </a>
+      <a href="#" target="_blank">
+        <i class="fa fa-instagram" aria-hidden="true"></i>
+      </a>
+      <a href="#" target="_blank">
+        <i class="fa fa-linkedin-square" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </div><!--end nav-->
+
+  <!-- Profile Page Content -->
+  <div id="main" class="profile-main">
+
+    <div class="profile-header">
+      <h1><i class="fa fa-user"></i> My Profile</h1>
+      <span id="profile-role-badge" class="role-badge"></span>
+    </div>
+
+    <!-- Login Gate: shown when user is not authenticated -->
+    <div id="login-gate" class="profile-section" style="display:none;">
+      <h2>Sign In</h2>
+      <p class="profile-description">Please sign in to view and edit your profile. Select a demo user to continue:</p>
+      <div class="demo-users">
+        <button class="demo-user-btn" data-user="p3admin" type="button">
+          <i class="fa fa-shield"></i>
+          <span class="demo-user-name">Elmer Holt</span>
+          <span class="demo-user-role">P3 Admin</span>
+        </button>
+        <button class="demo-user-btn" data-user="brokeradmin" type="button">
+          <i class="fa fa-briefcase"></i>
+          <span class="demo-user-name">Joaquin Zieme</span>
+          <span class="demo-user-role">Broker Admin</span>
+        </button>
+        <button class="demo-user-btn" data-user="brokerviewer" type="button">
+          <i class="fa fa-eye"></i>
+          <span class="demo-user-name">Lonzo Reichert</span>
+          <span class="demo-user-role">Broker Viewer</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Profile Form: shown when user is authenticated -->
+    <div id="profile-content" style="display:none;">
+
+      <!-- Success/Error Messages -->
+      <div id="profile-alert" class="profile-alert" style="display:none;" role="alert">
+        <span id="profile-alert-icon"></span>
+        <span id="profile-alert-message"></span>
+        <button type="button" class="alert-close" onclick="hideAlert()" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Avatar & Quick Info -->
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <span id="avatar-initials" class="avatar-circle"></span>
+        </div>
+        <div class="profile-quick-info">
+          <h2 id="profile-display-name-header"></h2>
+          <p id="profile-email-header" class="profile-subtitle"></p>
+          <span id="profile-role-header" class="role-badge"></span>
+        </div>
+      </div>
+
+      <!-- Editable Fields Section -->
+      <div class="profile-section">
+        <h2><i class="fa fa-pencil"></i> Editable Information</h2>
+        <p class="profile-description">You can update your display name below. Other fields are managed by your administrator.</p>
+
+        <form id="profile-form" novalidate>
+          <div class="form-group">
+            <label for="displayName">Display Name <span class="required">*</span></label>
+            <input type="text" id="displayName" name="displayName" maxlength="100"
+                   placeholder="Enter your display name" autocomplete="name">
+            <div id="displayName-error" class="field-error" role="alert"></div>
+            <p class="field-hint">Your name as it appears across the application (2-100 characters, letters, spaces, hyphens, and apostrophes only).</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-btn" class="btn-primary">
+              <i class="fa fa-check"></i> Save Changes
+            </button>
+            <button type="button" id="cancel-btn" class="btn-secondary" onclick="resetForm()">
+              <i class="fa fa-times"></i> Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Read-Only Fields Section -->
+      <div class="profile-section">
+        <h2><i class="fa fa-lock"></i> System Information</h2>
+        <p class="profile-description">These fields are managed by the system and cannot be changed here. Contact your administrator for updates.</p>
+
+        <div class="readonly-fields">
+          <div class="readonly-field">
+            <label>Email / Username</label>
+            <div class="readonly-value" id="field-email">
+              <i class="fa fa-envelope-o"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="readonly-field">
+            <label>Role</label>
+            <div class="readonly-value" id="field-role">
+              <i class="fa fa-id-badge"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="readonly-field">
+            <label>Status</label>
+            <div class="readonly-value" id="field-status">
+              <i class="fa fa-circle"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="readonly-field">
+            <label>OnBehalfOfCompIDs</label>
+            <div class="readonly-value" id="field-compids">
+              <i class="fa fa-building-o"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="readonly-field">
+            <label>Broker Assignment</label>
+            <div class="readonly-value" id="field-broker-assignment">
+              <i class="fa fa-link"></i>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sign Out -->
+      <div class="profile-section profile-signout">
+        <button type="button" class="btn-danger" onclick="signOut()">
+          <i class="fa fa-sign-out"></i> Sign Out
+        </button>
+      </div>
+
+    </div><!--end profile-content-->
+
+  </div><!--end main-->
+
+
+  <div id="sidebar">
+    <h2>Profile Help</h2>
+    <article class="block">
+      <p><strong>Display Name:</strong> This is how your name appears throughout the application, including user lists and audit logs.</p>
+    </article>
+    <article class="block">
+      <p><strong>Email / Username:</strong> Your login identifier. Contact your administrator to change this.</p>
+    </article>
+    <article class="block">
+      <p><strong>Role:</strong> Determines your permissions. Only a P3 Admin can change user roles.</p>
+    </article>
+    <article class="block">
+      <p><strong>OnBehalfOfCompIDs:</strong> The company identifiers assigned to your account for trading operations.</p>
+    </article>
+    <article class="block">
+      <p><strong>Need help?</strong> Contact your system administrator for changes to read-only fields or account issues.</p>
+    </article>
+  </div><!--end sidebar-->
+
+  <div id="footer">
+    <p>copyright &copy; nikolatesla&#64;web</p>
+  </div><!--end footer-->
+
+</div><!--end wrapper-->
+
+<script src="profile.js"></script>
+</body>
+</html>
